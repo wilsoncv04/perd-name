@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para la bestia</title>
+    <link rel="icon" type="image/webp"
+        href="https://cdn.discordapp.com/emojis/1506039255502291035.webp?size=32&animated=true&v=2">
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <img src="imagenes/879071-minecraftirongolem.gif" alt="Iron Golem" class="deco-golem">
+    <img src="imagenes/721742-minecraftbee.gif" alt="Abeja" class="deco-bee">
+    <img src="imagenes/21980-dance.gif" alt="Pájaro Bailando" class="deco-bird">
+
+    <div class="container">
+        <img src="imagenes/9339-lolkawaii.gif" alt="Lazo" class="deco-ribbon top-left">
+        <img src="imagenes/9339-lolkawaii.gif" alt="Lazo" class="deco-ribbon top-right">
+        <img src="imagenes/9339-lolkawaii.gif" alt="Lazo" class="deco-ribbon bottom-left">
+        <img src="imagenes/9339-lolkawaii.gif" alt="Lazo" class="deco-ribbon bottom-right">
+
+        <div class="heart"><img src="https://cdn.discordapp.com/emojis/1506039255502291035.webp?size=128&animated=true"
+                alt="Sticker Central" style="width: 80px; vertical-align: middle;"></div>
+        <h1 class="title">BESTIA DE LA QUINTA ERA...</h1>
+        <p class="message">
+            Sé que ayer las cosas no terminaron bien y me siento muy mal por ello.
+            negra enserio eres importane para mi, y joder me da rabia que no lo entiendas.
+            <br><br>
+            Y Quería hacer algo especial para pedirte perdón. ¿Me perdonas?
+        </p>
+
+        <div class="buttons">
+            <button id="yesBtn" class="btn yes">¡Sí, te perdono!</button>
+            <button id="noBtn" class="btn no">No, aún estoy enojada</button>
+        </div>
+
+        <div id="successMessage" class="hidden">
+            <h2>¡Gracias! 😭💖</h2>
+            <p>Me vuelves hacer molestar y te caigo a coñazo bestia de la quinta era</p>
+
+            <div class="cute-gif" style="margin: 15px 0;">
+                <img src="https://media.tenor.com/bQzLpB4uN2QAAAAi/milk-and-mocha-hug.gif" alt="Abrazo tierno"
+                    style="max-width: 150px; border-radius: 15px;">
+            </div>
+
+            <div class="photo-gallery">
+                <img src="imagenes/2026-02-11_09.26.49.jpg" alt="Foto juntas 1">
+                <img src="imagenes/Captura de pantalla 2026-02-02 232844.jpg" alt="Foto juntas 2">
+                <img src="imagenes/Captura de pantalla 2026-02-08 181113.jpg" alt="Foto juntas 3">
+                <img src="imagenes/Captura de pantalla 2026-03-14 193733.png" alt="Foto juntas 4">
+            </div>
+
+            <div class="walking-container">
+                <img src="imagenes/761081-babyenderman.gif" alt="Baby Enderman" class="walking-enderman">
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 2rem; align-items: center;">
+                <button id="surpriseBtn" class="btn yes" style="background-color: #FFC107; color: #333; display: block; margin: 0 auto; width: 100%; max-width: 250px; font-weight: 800;">Flores Amarillas 🌻</button>
+                <button id="backBtn" class="btn yes" style="display: block; margin: 0 auto; width: 100%; max-width: 250px; background-color: #aaa;">Regresar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Escena de la sorpresa de flores amarillas en la misma página -->
+    <div id="tulipScene" class="hidden" style="background: black;">
+        <button id="closeSurpriseBtn" class="btn" style="position: absolute; top: 20px; left: 20px; z-index: 2000; background: rgba(255,255,255,0.8); color: #E91E63; padding: 10px 20px; border-radius: 20px; border: none; cursor: pointer; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.5);">Cerrar</button>
+        <iframe id="floresFrame" src="" style="position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; border: none; z-index: 1500;"></iframe>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

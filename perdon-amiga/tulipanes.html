@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tulipanes para ti</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to top, #87CEEB, #E0F6FF);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .garden {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            width: 100%;
+            height: 400px;
+            position: relative;
+            padding-bottom: 30px;
+            gap: 25px;
+            z-index: 5;
+        }
+
+        .ground {
+            position: absolute;
+            bottom: 0;
+            left: -10%;
+            width: 120%;
+            height: 80px;
+            background: #4CAF50;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            z-index: 10;
+        }
+
+        .tulip {
+            position: relative;
+            width: 56px;
+            height: 250px;
+            transform-origin: bottom center;
+            transform: scaleY(0);
+            animation: grow 3s ease-in-out forwards;
+        }
+
+        /* Tiempos diferentes para que no crezcan al mismo tiempo */
+        .tulip:nth-child(1) { animation-delay: 0.5s; height: 220px; }
+        .tulip:nth-child(2) { animation-delay: 1.5s; height: 280px; }
+        .tulip:nth-child(3) { animation-delay: 0.8s; height: 240px; }
+        .tulip:nth-child(4) { animation-delay: 2.0s; height: 300px; }
+        .tulip:nth-child(5) { animation-delay: 1.1s; height: 210px; }
+        .tulip:nth-child(6) { animation-delay: 0.3s; height: 260px; }
+
+        @keyframes grow {
+            0% { transform: scaleY(0); }
+            100% { transform: scaleY(1); }
+        }
+
+        .stem {
+            position: absolute;
+            bottom: 0;
+            left: 25px;
+            width: 6px;
+            height: 100%;
+            background: #2E7D32;
+            border-radius: 3px;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 35px;
+            height: 60px;
+            background: #388E3C;
+        }
+
+        .leaf.left {
+            bottom: 30%;
+            left: -5px;
+            border-radius: 0 100% 0 100%;
+            transform-origin: bottom right;
+            transform: rotate(-40deg);
+        }
+
+        .leaf.right {
+            bottom: 45%;
+            left: 26px;
+            border-radius: 100% 0 100% 0;
+            transform-origin: bottom left;
+            transform: rotate(40deg);
+        }
+
+        .flower-head {
+            position: absolute;
+            top: -40px;
+            left: 5px;
+            width: 46px;
+            height: 55px;
+            border-radius: 0 0 20px 20px;
+            clip-path: polygon(0 0, 25% 30%, 50% 0, 75% 30%, 100% 0, 100% 100%, 0 100%);
+        }
+
+        /* Variación de colores de los tulipanes */
+        .tulip:nth-child(1) .flower-head { background: #FF5252; } /* Rojo */
+        .tulip:nth-child(2) .flower-head { background: #E040FB; } /* Morado */
+        .tulip:nth-child(3) .flower-head { background: #FFEB3B; } /* Amarillo */
+        .tulip:nth-child(4) .flower-head { background: #FF4081; } /* Rosa */
+        .tulip:nth-child(5) .flower-head { background: #FF9800; } /* Naranja */
+        .tulip:nth-child(6) .flower-head { background: #FF5252; } /* Rojo */
+
+        /* Efecto de balanceo con el viento */
+        .garden {
+            animation: sway 5s ease-in-out infinite alternate;
+        }
+
+        @keyframes sway {
+            from { transform: skewX(-2deg); }
+            to { transform: skewX(2deg); }
+        }
+
+        .text-overlay {
+            position: absolute;
+            top: 15%;
+            width: 100%;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInText 2s forwards;
+            animation-delay: 4.5s;
+            z-index: 20;
+        }
+
+        @keyframes fadeInText {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .text-overlay h1 {
+            color: #E91E63;
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            margin: 0;
+            text-shadow: 3px 3px 6px rgba(255,255,255,0.9);
+            padding: 0 20px;
+        }
+        
+        .text-overlay p {
+            color: #D81B60;
+            font-size: 1.5rem;
+            margin-top: 10px;
+            font-family: sans-serif;
+            font-weight: bold;
+        }
+
+        @media screen and (max-width: 600px) {
+            .text-overlay h1 { 
+                font-size: 2.5rem; 
+            }
+            .text-overlay p {
+                font-size: 1.2rem;
+            }
+            .garden { 
+                gap: 8px; 
+                transform: scale(0.75); /* Escala todo el jardín proporcionalmente */
+                transform-origin: bottom center;
+            }
+            .ground {
+                height: 60px;
+                left: -20%;
+                width: 140%;
+                border-radius: 50% 50% 0 0 / 50px 50px 0 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="text-overlay">
+        <h1>Para ti 🌷</h1>
+        <p>Gracias por perdonarme 💖</p>
+    </div>
+    
+    <div class="garden">
+        <div class="tulip">
+            <div class="flower-head"></div><div class="stem"></div>
+            <div class="leaf left"></div><div class="leaf right"></div>
+        </div>
+        <div class="tulip">
+            <div class="flower-head"></div><div class="stem"></div>
+            <div class="leaf left"></div><div class="leaf right"></div>
+        </div>
+        <div class="tulip">
+            <div class="flower-head"></div><div class="stem"></div>
+            <div class="leaf left"></div><div class="leaf right"></div>
+        </div>
+        <div class="tulip">
+            <div class="flower-head"></div><div class="stem"></div>
+            <div class="leaf left"></div><div class="leaf right"></div>
+        </div>
+        <div class="tulip">
+            <div class="flower-head"></div><div class="stem"></div>
+            <div class="leaf left"></div><div class="leaf right"></div>
+        </div>
+        <div class="tulip">
+            <div class="flower-head"></div><div class="stem"></div>
+            <div class="leaf left"></div><div class="leaf right"></div>
+        </div>
+    </div>
+    <div class="ground"></div>
+</body>
+</html>
